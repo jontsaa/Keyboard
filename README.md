@@ -1,55 +1,55 @@
 # Keyboard (oikeanappis)
 
-Oma mekaanisen näppäimistön piirilevy, suunniteltu KiCadilla. Täysikokoisen näppäimistön päälohko ISO-asettelulla ja Å/Ä/Ö-näppäimillä, ilman numeronäppäimistöä.
+A custom mechanical keyboard PCB designed in KiCad. It has the main block of a full-size keyboard in an ISO layout with Å/Ä/Ö keys, and no numpad.
 
-> **Tila: keskeneräinen.** Komponentit ovat piirilevytiedostossa, mutta vetoja ja levyn ulkoreunaa ei ole vielä tehty. Levyä ei voi vielä tilata.
+> **Status: work in progress.** The components are in the PCB file, but the traces and board outline haven't been made yet. The board is not ready to order.
 
-## Ominaisuudet
+## Features
 
-- 88 näppäintä, Alps-jalanjäljet
-- Mikrokontrolleri: ATmega32U4, 16 MHz kide
+- 88 keys, Alps footprints
+- Microcontroller: ATmega32U4 with a 16 MHz crystal
 - USB-C (HRO TYPE-C-31-M-12)
-- ESD-suojaus (PRTR5V0U2X) ja polyfuse USB-liitännässä
-- Näppäinmatriisi 6 riviä × 17 saraketta, diodi (SOD-123) joka näppäimelle
-- Reset-painike
-- SMD-passiivit 0805-koossa
+- ESD protection (PRTR5V0U2X) and a polyfuse on the USB connection
+- 6 × 17 key matrix (rows × columns) with one SOD-123 diode per key
+- Reset button
+- 0805 SMD passives
 
-## Tiedostot
+## Files
 
-| Tiedosto | Sisältö |
+| File | Contents |
 |---|---|
-| `oikeanappis.kicad_pro` | KiCad-projekti |
-| `oikeanappis.kicad_sch` | Pääkytkentäkaavio: MCU, USB, virransyöttö |
-| `matrix.kicad_sch` | Näppäinmatriisi |
-| `oikeanappis.kicad_pcb` | Piirilevy |
-| `oikeanappis-backups/` | KiCadin automaattiset varmuuskopiot |
+| `oikeanappis.kicad_pro` | KiCad project |
+| `oikeanappis.kicad_sch` | Main schematic: MCU, USB, power |
+| `matrix.kicad_sch` | Key matrix |
+| `oikeanappis.kicad_pcb` | PCB layout |
+| `oikeanappis-backups/` | KiCad automatic backups |
 
-## Avaaminen
+## Opening the project
 
-Tarvitset KiCad 7:n tai uudemman.
+You need KiCad 7 or newer.
 
 ```sh
 git clone https://github.com/jontsaa/Keyboard.git
 ```
 
-Avaa `oikeanappis.kicad_pro`.
+Open `oikeanappis.kicad_pro`.
 
-### Kirjastot
+### Libraries
 
-Projekti käyttää näitä ulkoisia kirjastoja, jotka eivät ole mukana repossa:
+The project uses these external libraries, which are not included in the repository:
 
 - MX_Alps_Hybrid
 - Type-C.pretty
 - random-keyboard-parts.pretty
 
-Piirilevyn näppäimet käyttävät lisäksi `Alps_Only`-jalanjälkikirjastoa.
+The switches on the PCB also use the `Alps_Only` footprint library.
 
-`sym-lib-table` ja `fp-lib-table` viittaavat paikallisiin polkuihin (`/home/bontsa/Desktop/...`), joten lisää kirjastot ja päivitä polut omalle koneellesi.
+`sym-lib-table` and `fp-lib-table` point to local paths (`/home/bontsa/Desktop/...`), so add the libraries and update the paths for your own machine.
 
-## Tehtävää
+## To do
 
-- [ ] Levyn ulkoreuna (Edge.Cuts)
-- [ ] Vedot
-- [ ] DRC-tarkistus
-- [ ] Gerber-tiedostot
-- [ ] Firmware (esim. QMK)
+- [ ] Board outline (Edge.Cuts)
+- [ ] Routing
+- [ ] Design rules check (DRC)
+- [ ] Gerber files
+- [ ] Firmware (e.g. QMK)
